@@ -204,6 +204,14 @@ If the user adds their own ElevenLabs key (`ELEVENLABS_USER_KEY`, Starter plan o
 
 ---
 
+### 4.6 Production lessons (EP05)
+
+- **Network-safe TTS:** `tts_elevenlabs.ts` retries 6 times with backoff on network errors. To redo only failed chunks, run with `KEEP=1,2,4` (1-based chunk numbers): kept chunks are re-verified, not re-generated, so voice and cost stay stable.
+- **Telugu in source tags:** the engine auto-detects Telugu text in `.src` labels and switches to Noto Sans Telugu (`.src.te`); IBM Plex Mono alone renders Telugu as boxes.
+- **Music beds per episode:** copy `music.ts` / `mix.sh` into episode-specific versions and set bed lengths and `adelay` offsets to the real chapter times from `timeline.json`; never reuse another episode's offsets.
+- **Retention hook pattern (worked best):** concrete scene → price → scale number → "profit or loss?" → "the answer depends on ONE thing, you'll know by the end" (an open loop paid off in the twist chapter). Mid-video, tease the biggest cost before revealing it ("అసలు పెద్ద ఖర్చు ఇంకా రాలేదు").
+- **Sensitive/devotional topics:** add a promise line that every number has a source and estimates are labelled; keep tone respectful, no accusations.
+
 ## 5. Stock footage and photos
 
 ### Sources (license-safe for monetised YouTube)

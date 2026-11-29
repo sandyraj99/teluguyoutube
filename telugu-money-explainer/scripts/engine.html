@@ -24,6 +24,7 @@ body{font-family:"Noto Sans Telugu",sans-serif;color:var(--ivory);-webkit-font-s
 .gold{color:var(--gold)}.red{color:var(--red)}.sage{color:var(--sage)}.gray{color:var(--gray)}
 .pill{display:inline-block;padding:10px 26px;border-radius:999px;font-size:30px;font-weight:700;border:2px solid currentColor;margin-right:16px}
 .src{position:absolute;left:120px;bottom:46px;font-family:"IBM Plex Mono";font-size:20px;letter-spacing:.12em;color:var(--gray)}
+.src.te{font-family:"IBM Plex Mono","Noto Sans Telugu";letter-spacing:.02em;font-size:22px;font-weight:600}
 .rule{height:2px;background:var(--gold);transform-origin:left}
 .strike{position:relative;display:inline-block}
 .strike i{position:absolute;left:-4%;top:52%;height:7px;width:108%;background:var(--red);transform-origin:left;border-radius:4px}
@@ -56,6 +57,7 @@ window.setup=function(scenes){
     let inner='';
     if(s.photo){inner+=`<div class="photo" style="background-image:url('${s.photo}')"></div><div class="${s.full?'scrimfull':'scrim'}"></div>`}
     d.innerHTML=inner+s.html;root.appendChild(d);s.el=d;s.ph=d.querySelector('.photo');
+    d.querySelectorAll('.src').forEach(e=>{if(/[\u0C00-\u0C7F]/.test(e.textContent))e.classList.add('te')});
     d.querySelectorAll('.eyebrow').forEach(e=>{if(/[\u0C00-\u0C7F]/.test(e.textContent))e.classList.add('te')});
     s.anims=[...d.querySelectorAll('[data-in],[data-out],[data-count],[data-draw],[data-on],[data-pop]')];
   }

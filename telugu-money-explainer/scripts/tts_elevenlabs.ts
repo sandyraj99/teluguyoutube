@@ -32,11 +32,12 @@ for (const l of lines) {
 await mkdir(`${ep}/audio`, { recursive: true });
 
 async function tts(text: string, seed: number): Promise<Uint8Array> {
-  for (let a = 0; a < 3; a++) {
-    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_192`, {
+  for (let a = 0; a < 6; a++) {
+    let r: Response;
+    try { r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_192`, {
       method: "POST", headers: { "xi-api-key": KEY!, "Content-Type": "application/json" },
       body: JSON.stringify({ text, model_id: "eleven_v3", language_code: "te", seed, voice_settings: { stability: 0.5 } }),
-    });
+    }); } catch (e) { console.error("tts network", String(e)); await new Promise((r) => setTimeout(r, 5000 * (a + 1))); continue; }
     if (r.ok) return new Uint8Array(await r.arrayBuffer());
     console.error("tts", r.status, (await r.text()).slice(0, 200));
   }
@@ -66,6 +67,11 @@ const report: any[] = [];
 let ref: { f0: number; range: number } | null = process.env.REF ? JSON.parse(process.env.REF) : null;
 for (let i = 0; i < chunks.length; i++) {
   const c = chunks[i]; const f = `${ep}/audio/chunk_${String(i + 1).padStart(2, "0")}.wav`;
+  const KEEP = (process.env.KEEP || "").split(",").filter(Boolean).map(Number);
+  if (KEEP.includes(i + 1) && existsSync(f)) {
+    const bytes = new Uint8Array(await readFile(f)); const tx = await transcribeTelugu(bytes, "a.wav"); const score = similarity(c.text, tx); const s = stats(f); if (!ref) ref = s.all;
+    report.push({ file: f, ids: c.ids, text: c.text, score: +score.toFixed(3), transcript: tx, pass: score >= PASS, voiceOk: true, startPitch: s.head, pitch: s.all, primed: i > 0 }); console.log(`chunk ${i + 1} kept (${score.toFixed(3)})`); continue;
+  }
   const reused = prev.get(c.text);
   if (reused) { await writeFile(f, reused.bytes); report.push({ file: f, ids: c.ids, text: c.text, score: reused.score, transcript: reused.tx, pass: reused.score >= PASS }); console.log(`chunk ${i + 1} reused`); if (!ref) ref = stats(f).all; continue; }
   const primer = i > 0 && !single ? chunks[i - 1].ids.slice(-PRIME).map((id) => lines.find((x) => x.id === id)!.text).join(" ") : "";
