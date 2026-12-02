@@ -12,7 +12,7 @@ body{font-family:"Noto Sans Telugu",sans-serif;color:var(--ivory);-webkit-font-s
 .dark{background:radial-gradient(ellipse 120% 90% at 50% 40%,var(--bg1),var(--bg0) 70%)}
 .dark::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:4px 4px;opacity:.5;pointer-events:none}
 .paper{background:radial-gradient(ellipse at 50% 40%,#f6f1e8,#e9e1d3);color:#1b1714}
-.photo{position:absolute;inset:-4%;background-size:cover;background-position:center;filter:contrast(1.06) saturate(.82) brightness(.86) sepia(.08)}
+.photo{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;background-size:cover;background-position:center;filter:contrast(1.06) saturate(.82) brightness(.86) sepia(.08)}
 .scrim{position:absolute;inset:0;background:linear-gradient(to top right,rgba(8,7,6,.92) 0%,rgba(8,7,6,.62) 38%,rgba(8,7,6,.18) 70%,rgba(8,7,6,.05)),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
 .scrimfull{position:absolute;inset:0;background:rgba(8,7,6,.62)}
 .lt{position:absolute;left:120px;bottom:120px;max-width:1200px}
@@ -34,6 +34,16 @@ body{font-family:"Noto Sans Telugu",sans-serif;color:var(--ivory);-webkit-font-s
 .ser{font-family:Fraunces,serif;font-style:italic}
 .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .box{background:rgba(24,22,19,.72);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(6px)}
+.hud{position:absolute;right:70px;top:60px;padding:22px 30px;min-width:430px;background:rgba(15,14,12,.82);border:1px solid var(--line);border-radius:16px}
+.hud .k{font-family:"Noto Sans Telugu";font-size:24px;color:var(--gray);font-weight:600}
+.hud .v{font-family:Inter;font-weight:800;font-size:58px;font-variant-numeric:tabular-nums;margin-top:4px}
+.hud .d{font-family:Inter;font-weight:800;font-size:30px;margin-top:6px}
+.sub{position:absolute;left:50%;top:70px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;padding:18px 26px 18px 18px;background:rgba(15,14,12,.9);border:1px solid var(--line);border-radius:999px;z-index:99}
+.sub .ic{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#1b1714;display:flex;align-items:center;justify-content:center;font-family:Inter;font-weight:900;font-size:30px}
+.sub .bt{background:var(--red);color:#fff;font-family:Inter;font-weight:800;font-size:28px;letter-spacing:.06em;padding:14px 30px;border-radius:999px}
+.sub .bt.done{background:#3a3631;color:var(--ivory)}
+.sub .tx{font-size:30px;font-weight:700}
+.prog{position:absolute;left:0;top:0;height:5px;background:var(--gold);transform-origin:left;z-index:98}
 </style>
 </head>
 <body>
@@ -55,7 +65,8 @@ window.setup=function(scenes){
   for(const s of S){
     const d=document.createElement('div');d.className='scene '+(s.cls||'');d.style.opacity=0;
     let inner='';
-    if(s.photo){inner+=`<div class="photo" style="background-image:url('${s.photo}')"></div><div class="${s.full?'scrimfull':'scrim'}"></div>`}
+    if(s.video){inner+=`<img class="photo" src="${s.video.dir}/f_00001.jpg"><div class="${s.full?'scrimfull':'scrim'}"></div>`}
+    else if(s.photo){inner+=`<div class="photo" style="background-image:url('${s.photo}')"></div><div class="${s.full?'scrimfull':'scrim'}"></div>`}
     d.innerHTML=inner+s.html;root.appendChild(d);s.el=d;s.ph=d.querySelector('.photo');
     d.querySelectorAll('.src').forEach(e=>{if(/[\u0C00-\u0C7F]/.test(e.textContent))e.classList.add('te')});
     d.querySelectorAll('.eyebrow').forEach(e=>{if(/[\u0C00-\u0C7F]/.test(e.textContent))e.classList.add('te')});
@@ -63,6 +74,7 @@ window.setup=function(scenes){
   }
 };
 window.at=function(t){
+  const pend=[];
   for(const s of S){
     const vis=t>=s.start-0.001&&t<s.end+(s.xf||0);
     s.el.style.display=vis?'block':'none';if(!vis)continue;
@@ -71,7 +83,9 @@ window.at=function(t){
     s.el.style.opacity=o;s.el.style.zIndex=Math.round(s.start*10);
     if(s.ph){const p=(t-s.start)/Math.max(1,s.end-s.start),m=s.move||'in';let sc=1,x=0;
       if(m=='in')sc=1+.07*p;else if(m=='out')sc=1.07-.07*p;else if(m=='l'){sc=1.04;x=-30+60*(1-p)}else{sc=1.04;x=-30+60*p}
-      s.ph.style.transform=`translateX(${x}px) scale(${sc})`;}
+      s.ph.style.transform=`translateX(${x}px) scale(${sc})`;
+      if(s.video){const v=s.video;const n=Math.max(1,Math.min(v.n,Math.floor((t-s.start+(v.off||0))*v.fps)+1));
+        const src=`${v.dir}/f_${String(n).padStart(5,'0')}.jpg`;if(s.ph.dataset.cur!==src){s.ph.dataset.cur=src;s.ph.src=src;pend.push(s.ph.decode().catch(()=>0))}}}
     for(const e of s.anims){
       let op=1,ty=0,sc=1;const D=e.dataset;
       if(D.in!==undefined){const k=ease((t-+D.in)/.45);op*=k;ty=18*(1-k)}
@@ -84,6 +98,7 @@ window.at=function(t){
       if(D.draw===undefined){e.style.opacity=op;e.style.transform=`translateY(${ty}px) scale(${sc})`}else if(D.in!==undefined)e.style.opacity=op;
     }
   }
+  return Promise.all(pend);
 };
 </script>
 </body>

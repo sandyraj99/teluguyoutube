@@ -26,6 +26,7 @@ def search(q, kind, n):
         if not OK.match(lic.strip()): continue
         if kind == "photo" and (ii["width"] < 1280 or ii["width"] < ii["height"]): continue
         if kind == "video" and ii.get("width",0) < 1200: continue
+        if kind == "video" and ii.get("size",0) > 150_000_000: continue  # EP06: a 2.4 GB documentary got downloaded; skip huge originals
         artist = re.sub("<[^>]+>","",html.unescape(md.get("Artist",{}).get("value",""))).strip()
         out.append({"title":p["title"],"license":lic,"artist":artist[:120],"page":ii["descriptionurl"],"url":(ii.get("thumburl") if ii["width"]>1920 else thumb(ii["url"],1280)) if kind=="photo" else ii["url"],"w":ii["width"],"h":ii["height"]})
         if len(out) >= n: break

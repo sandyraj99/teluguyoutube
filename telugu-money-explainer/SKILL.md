@@ -212,6 +212,31 @@ If the user adds their own ElevenLabs key (`ELEVENLABS_USER_KEY`, Starter plan o
 - **Retention hook pattern (worked best):** concrete scene → price → scale number → "profit or loss?" → "the answer depends on ONE thing, you'll know by the end" (an open loop paid off in the twist chapter). Mid-video, tease the biggest cost before revealing it ("అసలు పెద్ద ఖర్చు ఇంకా రాలేదు").
 - **Sensitive/devotional topics:** add a promise line that every number has a source and estimates are labelled; keep tone respectful, no accusations.
 
+### 4.7 Lessons from the milk + EP06 episodes (retention, sound, real video)
+
+**What the analytics said (milk episode, first 31 h):** 4.5K impressions, **CTR 5.3%** (thumbnail style works, keep it), 95% Browse traffic, but **average view 2:17 of 6:04 (37%)** and only +2 subscribers. Thumbnails get the click; the script and edit must hold it. So every episode now follows these rules (user-approved on EP06):
+- **Every chapter opens with a one-line tease** of what is coming ("ఇప్పుడు అసలు ఖర్చు వస్తోంది. ఈ వ్యాపారాన్ని నడిపేదీ, ముంచేదీ ఇదే."). 7 chapters in 8 minutes means 7 teases; this is the retention anchor at every transition.
+- **Tease the key multiplier one chapter early** ("రేటులో ఒక్క రూపాయి తేడా వస్తే, జేబులో తొమ్మిది వేల ఐదు వందలు మారిపోతుంది. ఎలాగో, ఇప్పుడే చూద్దాం.") and pay it off in the next chapter.
+- **Risk chapter starts with the biggest shock number** (e.g. an outbreak or crash number from the news), then goes back to the everyday risks; fear first makes the rest land.
+- **A "hidden truth" chapter** framed with a pause line ("ఒక్క నిమిషం ఆగండి. ఇది చాలా మందికి తెలియదు…") plus ~1.3 s of silence before the reveal. To add silence after TTS: insert it into voice.wav and shift every later word in words.json and line in timeline.json (EP06 did this in a few lines of Python).
+- **Mid-video subscribe nudge right after the biggest payoff** (the answer number), not at a random time, plus one at the end. Use `sub(t0, t1)` in the plan (top-centre pill, click at +1.6 s with a click SFX).
+- **The hook asks ONE number question and says "the owner doesn't decide it"**; the answer number appears in the middle chapter, the "who decides" is paid off right after.
+- Keep the cultural hook (a festival or local price spike) to two lines in the hook and one callback in "your version"; never show or promote betting or gambling around it.
+
+**Editing upgrades (EP06, all in `scripts/engine.html` + plan helpers):**
+- **Real video clips.** Scenes accept `video={dir,fps,n,off}` instead of `photo`: a folder of JPEG frames played back frame-accurately (the renderer awaits each frame decode). Cut clips with `bash scripts/clip_frames.sh <ep> <name> <src> <start> <dur>` (6–10 s clips), then in the plan `add(..., video=vid("name", offset))`. Aim for 12–15 video scenes per episode next to photos; movement in the first 10 s matters most.
+- **Running ledger HUD** `hud(from, to, t, delta)`: a top-right "ఖాతా / cash box" card whose balance rolls on each cost/sale with a red/green delta flash. **Put it outside `lt()`** (inside the lower-third it renders in the wrong place).
+- **SFX list:** plan helpers call `sfx(t, name, gain)` (num() adds a soft tick automatically, chapter() a whoosh, big reveals `hit`, money in `ding`, list items `pop`). The plan writes `graphics/sfx.json`; `scripts/mix_v3.py` mixes them. Generate the kit with `bun --env-file=.env tools/telugu/sfx_gen.ts <ep>/audio/sfx`.
+- **Voice chain in the mix** (sounds more like a recorded studio voice): high-pass 75 Hz, −2 dB at 280 Hz, +2 dB at 3.8 kHz, 2.5:1 compression; then the beds duck under it. `python3 scripts/mix_v3.py <ep> bedA,bedB,bedC,bedD` places beds at chapter cards automatically (`BEDS_AT=4,5,6` to choose which cards). 4 beds for 8 minutes: curious → building pulse (the money reveal) → dark tension (risk) → warm resolve (ending).
+
+**Pipeline gotchas found in EP06:**
+- Fresh sandbox: `pip install numpy` before TTS (voice_stats.py needs it; the TTS run crashes with "JSON Parse error: Unexpected EOF" otherwise).
+- Never wait with `until ! pgrep -f tts_elevenlabs` in the same shell command: the pattern matches the waiting shell itself and loops forever.
+- Commons video search returns originals; one hit was a 2.4 GB documentary. `commons_fetch.py` now skips videos over 150 MB. Cut clips, then delete the source videos.
+- Candidate `file` paths may be stored as `<ep>/footage/cand/...`; resolve photo paths from the text after `footage/` (a wrong path renders the photo scene black, so always check the stills sheet).
+- Retake only a drifting chunk: delete its wav and run with `KEEP=<all other chunk numbers> TAKES=6 SEED_OFFSET=10`; the reference pitch comes from kept chunk 1.
+- Render speed on 2 CPUs with video clips is about 6–8 fps overall: an 8-minute episode takes 40–60 minutes. Start it in the background and write the upload kit, thumbnails and skill notes meanwhile.
+
 ## 5. Stock footage and photos
 
 ### Sources (license-safe for monetised YouTube)
