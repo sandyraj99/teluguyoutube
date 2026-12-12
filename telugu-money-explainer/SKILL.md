@@ -34,6 +34,22 @@ Other channels copy topics (EP03's tea-stall idea was published by a competitor 
 - No "vote for the next video" lists in pinned comments.
 - Idea pitches, research files and trend notes stay in the private chat/workspace. **Never commit them to the public GitHub repo** (`sandyraj99/teluguyoutube` is public).
 
+### 0.2 The 100K playbook (EP07 goat · EP08 fish · EP09 natu kodi analytics) — read before every idea, script and thumbnail
+
+**The data.** Goat (50 మేకల ఫామ్): 18.6K views in 48 h, 68.7K impressions, CTR 6.7%, avg 3:02 of 7:37 (39%), +40 subs, 89% Browse, men 35–44, rural. Fish pond (₹2.3 లక్షల చేపల చెరువు): 921 views in 48 h, only **3.8K impressions**, CTR 4.6%, avg 2:59 of 9:58 (29%), +2 subs. People watched the same ~3 minutes in both, so **the fish video died before the click, not in the script**: YouTube tests a new video on a small Browse audience and stops pushing below ~5% CTR.
+
+**What wins (do all of these):**
+1. **Topic = an animal or thing a villager can keep at home, counted.** "50 మేకలు", "200 నాటుకోళ్లు". Not an investment amount, not a pond/land the viewer cannot get. Audience = rural Telugu men 25–45 who dream of a side business or farm.
+2. **Title & thumbnail lead with the COUNT + the thing** ("200 నాటుకోళ్లు"), then ONE yellow question ("నెలకి నిజంగా ఎంత మిగులుతుంది?"). Max one small strip. Never lead with "₹2.3 లక్షల" and never put 3+ numbers on the thumbnail (fish CTR 4.6% vs goat 6.7%).
+3. **Hook = one enemy claim + one twist in ≤15 s.** "X పెడితే నెలకు లక్ష అని యూట్యూబ్‌లో చెప్తారు. మేము ప్రతి రూపాయి లెక్క వేశాం. ఒకడికి ₹A, ఇంకొకడికి ₹B. తేడా ఒక్క రోజు / ఒక్క ప్రశ్న. చివర్లో చెప్తా." Max 3 numbers in the first 20 s (fish hook had 6 and lost 45% in 30 s). No statistics intro, no disclaimer before the second number.
+4. **Clarity chapter right after the hook (comment lesson).** Goat comments: "Kg is 800–1000", "It's not monthly income". Viewers read our live-animal kilo price as meat price and the monthly average as a salary. Every animal episode now has a 30–40 s "ముందు ఒక్క మాట" card: (a) బతికిన జంతువు/కోడి తూకం ధర ≠ కోసిన మాంసం కిలో, with the yield (1.5 kg live hen ≈ 1 kg meat; goat dresses ~50%), (b) "నెలకు" = ఏడాది లాభం ÷ 12, money arrives per batch/sale. Repeat "బతికిన కిలో" in the description and pinned comment.
+5. **Length 7:30–8:30.** 9:58 lost retention (29%). Aim ~5,900 Telugu characters (measured rate with chapter gaps: ~11.8 chars/s of final video).
+6. **Festival tie-in**: name the next festival in the hook (Sankranti, Bakrid, Dasara, Mrigasira Karthe) and time the publish 3–4 weeks before it.
+7. **Structure that held (goat):** hook → clarity → investment (fast) → one day on the farm (the hidden biggest cost, usually feed 60–85%) → "ఇక ఒక విషయం నెమ్మదిగా మాట్లాడుకుందాం" hidden truth (zero income for N months) → the real count (monthly avg, "నెలకు లక్ష కాదు, X") + subscribe → "remember the owner does all the work" callback → the one day/one question that doubles profit → risk with a dated outbreak number, vaccine = బీమా → small side-job version → verdict "బంగారు బాతు కాదు, నష్టాల బావి కూడా కాదు" + 4 rules → comment question about the live price in their village.
+8. **Edit:** AI clips (user's Gemini clips) in the first 20 s and at 5–8 key moments only; every dark data card must show its labels within 1.5 s (numbers still roll on the spoken word; see the "retention fix" block in `templates/plan_natukodi_example.py`); prefer numbers over moving footage (lower thirds) to dark cards. One running ledger HUD per episode.
+9. **Every episode ships with a Short** (section 10.1) that ends on a cliffhanger ("మరి ₹13,000 ఎలా? జవాబు ఫుల్ వీడియోలో") and is linked with YouTube's "Related video" field.
+10. **Idea scoring before pitching** (pitch only ideas scoring ≥4): countable animal/thing (1) · rural audience can start it under ₹2 lakh (1) · a popular "నెలకు లక్ష" claim to bust (1) · a festival/price spike in the next 6 weeks (1) · a middleman/price-gap twist (1).
+
 ---
 
 ## 1. What the channel makes
@@ -492,3 +508,17 @@ The numbers model, good for checking your maths style:
 | **Owner keeps** | **₹1,260/day → ₹2.52 per bajji → about ₹30,000/month** (26 days, minus ₹3,000 spot rent) |
 
 The twist was "it's not the flour, it's the gas". Every episode needs one twist like that.
+
+## 13. Production lessons EP08–EP09 (fish pond, natu kodi)
+
+- **Voice chunks ≤1,000 characters** (`MAX` env, default now 1000). eleven_v3 silently cut a 1,390-character chunk mid-chapter in EP08 (~20 s of narration lost); the transcript check caught it only because the transcript ended early. Split long chapters into `price` / `price2` scenes at a natural sentence. Always compare the END of each chunk's transcript with its text.
+- **Drift that survives 4 takes = rewrite the first line calmer** (EP09 "ఇప్పుడు అసలు లెక్క వస్తుంది. ఈ వ్యాపారాన్ని నిలబెట్టేది, ముంచేది ఇదే." came out 10–15% deeper 4/4; "సరే, ఇక అసలు లెక్క నెమ్మదిగా చూద్దాం…" passed at 4.2%). Dramatic announcer lines make Roger drop his pitch.
+- `GAP_CHAPTER` / `TAIL` env vars in `tts_elevenlabs.ts` (1.5–1.8 s) to fit 8–10 min without speeding the voice. Re-join with `--reuse` (no new API calls).
+- `tx_seg.ts <wav|m4a> <start> <dur>` transcribes any slice: use it to confirm a suspected cut-off and to check the voice is clear over the final mix.
+- **User's AI clips (Gemini)** carry a sparkle watermark at x≈1135–1195, y≈575–630 of 1280×720. Crop `crop=1120:630:8:0,scale=1920:1080:flags=lanczos,unsharp=5:5:0.4`, `-an`, then frames into `footage/clips/<name>`. Reject clips with a talking close-up face (looks AI).
+- **No backend in a website-only project:** put the scripts in `.vibecode/tools/telugu/` (see vibecode-apis bespoke-media step 1) and run from `.vibecode/tools` with `bun --env-file=.env telugu/<script>`. Render scripts now find `engine.html` next to themselves.
+- **Shell gotchas:** never `until ! pgrep -f <name>` (matches the waiting shell); wait on a log line instead (`until grep -q "part1.mp4" render.log`). Inside `while read` loops always `ffmpeg -nostdin`. Never `pkill -f` a pattern that appears in your own command.
+- **HUD**: the per-batch ledger (`hud(frm,to,t,label)`) must never mix scenarios (EP08 showed +₹1,29,900 when the script said +₹67,500); hide it in scenes that switch scenario and restart from the baseline.
+- **Shorts v2:** put moving footage (AI clips) in the 16:9 frame instead of the episode's dark cards (the cards already show below): build a b-roll video the exact length of the cut audio (`tpad=stop_mode=clone` so short clips never shorten it), mux with the concatenated episode audio, then run `shorts_build.py` with one segment `(0, T)`. Example spec: `templates/shorts_spec_natukodi.py`.
+- **Keep the project small:** render parts, frames and wavs go to `/home/user/media/<ep>/` after delivery; uploaded finals are listed in `MEDIA.md`. A 3 GB project failed to save.
+- Reference edit for an 8-minute animal episode: `templates/plan_natukodi_example.py` (copy `templates/plan_helpers.py` next to it as `plan_head.py`; photo picks go in `photos.json`).

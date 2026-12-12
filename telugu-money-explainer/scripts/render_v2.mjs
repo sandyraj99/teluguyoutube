@@ -11,7 +11,7 @@ const N = +nw, per = Math.ceil((f1 - f0) / N);
 const parts = await Promise.all([...Array(N)].map(async (_, k) => {
   const s = f0 + k * per, e = Math.min(f1, s + per); const file = `${out}.part${k}.mp4`;
   const p = await br.newPage({ viewport: { width: 1920, height: 1080 } });
-  await p.goto("file:///home/user/workspace/backend/tools/telugu/engine.html");
+  await p.goto(new URL("./engine.html", import.meta.url).href);
   await p.evaluate(sc => window.setup(sc), scenes);
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(() => Promise.all([...document.querySelectorAll('.photo')].map(d => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = d.style.backgroundImage.slice(5, -2); }))));

@@ -5,7 +5,7 @@ const ep = process.argv[2]; const only = process.argv[3];
 const specs = JSON.parse(readFileSync(`${ep}/graphics/gfx.json`, "utf8"));
 mkdirSync(`${ep}/graphics/png`, { recursive: true });
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-await p.goto("file:///home/user/workspace/backend/tools/telugu/gfx.html"); await p.evaluate(() => document.fonts.ready);
+await p.goto(new URL("./gfx.html", import.meta.url).href); await p.evaluate(() => document.fonts.ready);
 let n = 0;
 for (const s of specs) {
   const f = `${ep}/graphics/png/${s.id}.png`;
