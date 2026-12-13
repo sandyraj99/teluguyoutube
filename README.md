@@ -2,6 +2,8 @@
 
 `telugu-money-explainer/SKILL.md` is the complete skill (workflow, script, voice, footage, editing, audio, QA, delivery).
 
+New in v8 (EP10 sheep): subscriber/like conversion fixes, source-line overlap fix (card helper), no real faces, never patch renders, sheep plan template (`templates/plan_sheep_example.py`). See SKILL.md section 14.
+
 New in v7 (EP07–EP09): the 100K playbook (SKILL.md 0.2) from goat/fish/natu kodi analytics and comments, clarity chapter (live kilo vs meat kilo, monthly = average), voice chunks ≤1,000 chars, calm-rewrite rule for drift, Gemini watermark crop, footage-in-frame Shorts, path-independent render scripts.
 
 Status (EP03/EP04 production runs): the full pipeline has been used end to end — `tts_elevenlabs.ts` (primed chunks + start-drift check), `falign.ts` + `timeline_from_words.py`, `commons_fetch.py`, `render_v2.mjs`, `stills.mjs`, `mix.sh`, `finish.sh`, `thumbnail.mjs`, `upload.ts`.

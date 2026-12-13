@@ -522,3 +522,27 @@ The twist was "it's not the flour, it's the gas". Every episode needs one twist 
 - **Shorts v2:** put moving footage (AI clips) in the 16:9 frame instead of the episode's dark cards (the cards already show below): build a b-roll video the exact length of the cut audio (`tpad=stop_mode=clone` so short clips never shorten it), mux with the concatenated episode audio, then run `shorts_build.py` with one segment `(0, T)`. Example spec: `templates/shorts_spec_natukodi.py`.
 - **Keep the project small:** render parts, frames and wavs go to `/home/user/media/<ep>/` after delivery; uploaded finals are listed in `MEDIA.md`. A 3 GB project failed to save.
 - Reference edit for an 8-minute animal episode: `templates/plan_natukodi_example.py` (copy `templates/plan_helpers.py` next to it as `plan_head.py`; photo picks go in `photos.json`).
+
+## 14. Lessons EP10 (100 గొర్రెల మంద, Dec 2026) — read before the next episode
+
+**Analytics after 12 h:** 2.2K views (857 engaged), 11.1K impressions, **CTR 6.2%**, **AVD 4:05 (38%) of 10:37 = best ever** (goat 3:02), 64.8 watch hours, 73% Browse / 21% Suggested (the goat follow-up worked: Suggested is now big). But **only +3 subscribers and very few likes**. The 10-minute length the user asked for held attention; the problem is conversion, not retention.
+
+**Subscriber/like fixes (do all in every script):**
+1. **Give a reason, not a request.** "సబ్‌స్క్రైబ్ చేయండి" alone does nothing. Say what they get: "ప్రతి వారం ఒక పల్లె వ్యాపారం — మేకలు, గొర్రెలు, కోళ్లు — ప్రతి రూపాయి లెక్క. ఈ సిరీస్ మిస్ కాకూడదంటే సబ్‌స్క్రైబ్." Never name the specific next topic (0.1).
+2. **Ask for the like at the moment of value**, right after the biggest useful payoff (e.g. after "కాంటా వేస్తే నెలకు ₹5,500 ఎక్కువ"): "ఈ ఒక్క విషయం ఉపయోగపడితే ఒక లైక్ కొట్టండి, మీ ఊరి కాపరికి షేర్ చేయండి." Likes asked for at the end never happen (38% are gone).
+3. **Subscribe ask early too** (~1:30, after the clarity chapter answers viewers' comments: "మీ కామెంట్లకి జవాబు ఇచ్చే చానెల్ ఇది"), then after the main number, not only at the end.
+4. **A comment prompt with a choice** (A or B) in the middle, not only at the end: "కాంటా వేస్తారా, కంటితో కొంటారా? 1 లేదా 2 అని కామెంట్ చేయండి." Easy answers get comments.
+5. **Reply to/heart comments in the first hours and pin a question.** Answering commenters on screen (the ₹400 vs ₹1,000 goat comments) is a strong subscribe trigger: name it as "మీరు అడిగారు".
+6. End screen: subscribe element + the previous animal episode; add every animal episode to one playlist "పల్లె వ్యాపారం లెక్కలు".
+
+**Production lessons (bugs the user caught):**
+- **Source lines overlapped numbers.** `.src` is `position:absolute`; inside a `BOX`/positioned card it anchors to the box, not the screen. Use the `card()` helper in `templates/plan_sheep_example.py`, which moves every `<div class="src">` to the scene's top level. After the plan, render stills of every dark card at `end − 0.3 s` and look at them.
+- **Never patch a re-render by overlaying segments.** Patched segments ended a frame early and a removed photo flashed for 1 frame (user saw it at 2:26). Any footage change = full re-render (~55 min on 2 CPUs). Then check the first and last frame of every footage scene (contact sheet) plus a 10 fps strip around any changed cut.
+- **No real people's faces** from Commons (portraits, shop customers, a woman with goats). Use flocks, animals, hands, people from behind or far away. The user's AI clips are fine (no real person) but tick "Altered or synthetic content: Yes".
+- **Commons search returns non-photos** (the "veterinary" query returned a data chart). Look at every sheet image before using a key; drop charts, maps, paintings, satellite images.
+- **AI clips (user's Gemini):** crop `crop=1120:630:8:0,scale=1920:1080` removes the sparkle logo; `-an` mutes; use them for the whole hook (first ~30 s) so the click feels "all video", then at 6-8 key moments.
+- **Voice:** 15 chunks, 2 drifted (a list-opening "ఖర్చులు: మేత, మందులు…" started 7% low; a "ఇప్పుడు మొదట్లో చెప్పిన…" started 8% high). Rewriting the first line calmly ("ఇక ఖర్చులు నెమ్మదిగా చూద్దాం." / "సరే, … ఇప్పుడు నెమ్మదిగా మాట్లాడుకుందాం.") passed first take. `GAP_CHAPTER=1.8 TAIL=2`, 7,470 chars → 10:37.
+- **Music:** 4 beds (curious → pulse → dark for the risk chapter → warm ending), `BEDS_AT=4,8,9` = chapter numbers where beds switch; check the dark bed lands on the risk chapter. Example prompts: `scripts/music_beds_sheep.ts`.
+- **timeline_from_words.py** needs an existing `timeline.json` with `duration`: write `{"duration": <voice.wav seconds>, "lines": []}` first.
+- **Website-only Vibecode project:** tools live in `.vibecode/tools/` (backend starter + proxy keys), scripts copied to `.vibecode/tools/telugu/`, episode working files in `/home/user/media/<ep>/` (never in the project), uploads listed in `MEDIA.md`.
+- **Thumbnail:** user replaced our "100 గొర్రెల మంద" thumbnail with "₹11 లక్షల మంద · పెట్టుబడి ₹11L · లాభం ₹?" and got 6.2% CTR — the investment-led thumbnail worked for this topic; keep A/B testing both styles instead of treating rule 0.2.2 as absolute.

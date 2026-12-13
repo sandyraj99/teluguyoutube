@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 const [photo, out, red, black, yellow, strip, pos = "55% 0%"] = process.argv.slice(2);
 const dir = dirname(new URL(import.meta.url).pathname);
-const html = readFileSync((existsSync(`${dir}/templates/thumbnail.html`) ? `${dir}/templates/thumbnail.html` : `${dir}/../templates/thumbnail.html`), "utf8").replace("{{PHOTO}}", "file://" + resolve(photo)).replace("{{POS}}", pos)
+const html = readFileSync([`${dir}/templates/thumbnail.html`, `${dir}/../templates/thumbnail.html`, `${dir}/../../../.claude/skills/telugu-money-explainer/templates/thumbnail.html`].find(existsSync), "utf8").replace("{{PHOTO}}", "file://" + resolve(photo)).replace("{{POS}}", pos)
   .replace("{{RED}}", red).replace("{{BLACK}}", black).replace("{{YELLOW}}", yellow).replace("{{STRIP}}", strip);
 const tmp = `/tmp/thumb_${Date.now()}.html`; writeFileSync(tmp, html);
 const b = await chromium.launch({ args: ["--allow-file-access-from-files"] }); const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
