@@ -546,3 +546,32 @@ The twist was "it's not the flour, it's the gas". Every episode needs one twist 
 - **timeline_from_words.py** needs an existing `timeline.json` with `duration`: write `{"duration": <voice.wav seconds>, "lines": []}` first.
 - **Website-only Vibecode project:** tools live in `.vibecode/tools/` (backend starter + proxy keys), scripts copied to `.vibecode/tools/telugu/`, episode working files in `/home/user/media/<ep>/` (never in the project), uploads listed in `MEDIA.md`.
 - **Thumbnail:** user replaced our "100 గొర్రెల మంద" thumbnail with "₹11 లక్షల మంద · పెట్టుబడి ₹11L · లాభం ₹?" and got 6.2% CTR — the investment-led thumbnail worked for this topic; keep A/B testing both styles instead of treating rule 0.2.2 as absolute.
+
+## 15. Two formats, two looks (decided Dec 13, 2026)
+
+Channel = "Income Explains" (@IncomeExplains): businesses, startups, money, brand stories in simple Telugu. Competitors (Vikram Business Talks, Nihar Explains, etc.) run the same "real numbers" format and copy topics (Vikram posted a ₹99 biryani video too), so the look and the angle must be ours.
+
+**Do NOT change everything.** Rural/animal money-math (goat 56K, broiler, milk, natu kodi, sheep: ~75% of all views, best AVD 4:05) keeps the **Style A** look below. Startup/brand stories get a **separate Style B** look. Run them as two series with their own playlist, thumbnail frame and intro sting, roughly 3 Style A : 1 Style B until Style B proves itself.
+
+**Style A — "పల్లె లెక్కలు" (village money). Keep the dark editorial engine, upgrade:**
+- Visual change every 2-3 s (was 3-5): alternate footage → number card → footage; never a static card over 4 s.
+- **Number punch:** big reveals get a 1.06× zoom-in + `hit` SFX + 2-frame white flash; minor numbers keep the soft tick.
+- **Chapter progress bar** (thin gold line at top with 10 dots) so viewers see how far they are; replaces the plain chapter card after chapter 3 (cards are 2 s dead time).
+- **Ledger HUD** visible through the whole money part (not only one chapter).
+- **On-footage kinetic words**: 1-3 key words per sentence typed on the footage (no subtitles), e.g. "₹1,200 పోతాయి".
+- AI hook clips (user's Gemini) for the first 30 s, then every 60-90 s one AI clip as a "breather".
+- Mid-video like/subscribe asks with a reason (section 14).
+
+**Style B — "Brand Story" (startups, companies, founders).** Story first, numbers second:
+- Cold open on the most dramatic moment ("2008. One small cafe. Today ₹X crore.") then rewind.
+- **Timeline spine:** a horizontal year ruler that slides between eras; every era gets a year stamp.
+- **Paper/newspaper look:** archival photos (Commons) on a warm paper texture, torn-edge cut-outs, highlighted newspaper headlines (recreate the headline as text, never screenshot paywalled pages), map zooms (city → street) for "where it started".
+- **Founder as a character** (photo only if Commons/press-free; otherwise silhouette/hands), with "turning point" cards in red.
+- Brand logos only as plain text in their colour (no logo images = no claims).
+- Faster music with a 3-act shape: humble start (warm) → growth (driving) → crisis (dark) → today (big).
+- Length 9-11 min; one key business-model diagram (how the money flows) built as an animated flow chart.
+
+**Next topics (order):**
+1. Oil palm — "1 ఎకరం ఆయిల్ పామ్ తోట: 4 ఏళ్ల తర్వాత నెలకి ఎంత?" (Style A; user's idea; FFB ~₹22,658/t Nov 2026; yield ~5 t/acre in year 4).
+2. A Style B pilot on a Telugu-pride brand (e.g. a Hyderabad biryani brand's story), researched first.
+3. Back to animals (quail / duck flock / buffalo dairy) between Style B tests.
