@@ -1,4 +1,5 @@
 # Mix v3 (EP06): polished voice + music beds that switch at chapter cards + timed SFX from graphics/sfx.json -> -14 LUFS.
+# MUTE="a-b,c-d" (seconds) drops the music to 4% in those windows (e.g. silence before the big reveal).
 # usage: python3 mix_v3.py <episodeDir> bedA,bedB,bedC,bedD  (beds in audio/music/*.mp3, SFX in audio/sfx/*.mp3)
 # Bed switch points: the chapter cards (cls "paper") listed in BEDS_AT (comma list of chapter numbers, default spread evenly).
 import json, subprocess, os, sys
@@ -14,7 +15,7 @@ f.append(f"[0]highpass=f=75,equalizer=f=280:t=q:w=1.2:g=-2,equalizer=f=3800:t=q:
 for i, (b, s, e) in enumerate(beds):
     inp += ["-stream_loop", "-1", "-i", f"{A}/music/{b}.mp3"]; L = e - s
     f.append(f"[{i+1}]atrim=0:{L},asetpts=N/SR/TB,loudnorm=I=-20:TP=-3,aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=1.5,afade=t=out:st={L-2.5}:d=2.5,adelay={int(s*1000)}|{int(s*1000)}[b{i}]")
-f.append("".join(f"[b{i}]" for i in range(len(beds))) + f"amix=inputs={len(beds)}:normalize=0:duration=longest,volume=-13dB[m]")
+f.append("".join(f"[b{i}]" for i in range(len(beds))) + f"amix=inputs={len(beds)}:normalize=0:duration=longest,volume=-13dB" + "".join(f",volume=enable='between(t,{x.split('-')[0]},{x.split('-')[1]})':volume=0.04" for x in os.environ.get("MUTE","").split(",") if x) + "[m]")
 base = 1 + len(beds)
 for j, x in enumerate(SFX):
     inp += ["-i", f"{A}/sfx/{x['name']}.mp3"]; d = int(x["t"] * 1000)

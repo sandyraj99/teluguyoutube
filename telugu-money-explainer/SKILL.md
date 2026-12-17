@@ -575,3 +575,27 @@ Channel = "Income Explains" (@IncomeExplains): businesses, startups, money, bran
 1. Oil palm — "1 ఎకరం ఆయిల్ పామ్ తోట: 4 ఏళ్ల తర్వాత నెలకి ఎంత?" (Style A; user's idea; FFB ~₹22,658/t Nov 2026; yield ~5 t/acre in year 4).
 2. A Style B pilot on a Telugu-pride brand (e.g. a Hyderabad biryani brand's story), researched first.
 3. Back to animals (quail / duck flock / buffalo dairy) between Style B tests.
+
+## 16. Lessons EP11 (1 ఎకరం వరి, Dec 2026) and EP12 — read before the next episode
+
+**EP11 analytics (first days):** ~15K views but **AVD 2:20 of 10:46 (~22%)**, down from EP10's 38%. The click worked; the length and the slow middle did not. Rules from now:
+- **Target 8:30–9:00** (~6,400 Telugu chars). EP11 at 7,850 chars ran 10:46.
+- **Hook with a tie/twist that is only paid off late** ("180 అమ్మితే ₹19,000 … 138 దగ్గర ఇద్దరూ సమానం!") instead of revealing the answer up front.
+- Keep the subscribe ask with a reason at ~1:30, like/share at the biggest payoff, and one 1-or-2 comment poll in the middle (all used in EP11/EP12).
+
+**User-supplied scripts:** the user now writes the script. Keep it nearly verbatim; only (1) verify every number in code, (2) add retention asks, (3) rewrite a chapter's first line calmly if its voice drifts. Their `[ ]` notes are screen directions; follow them (e.g. "label the chicken side 'నాటుకోళ్లు · సోనాలి ఉదాహరణ' from the first frame", "price per bird vs per live kilo").
+
+**Voice reference (EP12 bug):** an excited hook chunk ("ఇద్దరికీ సమానం!") became the pitch reference (127 Hz vs Roger's 116 Hz) and every calm chapter failed the drift check. Always pass the channel reference: `REF='{"f0": 115.9, "range": 84.9}'` (Roger, EP11 chunk 1). With REF set, chunk 1 is not checked, so look at its pitch yourself.
+
+**Gemini clips and images:**
+- The user's clips often repeat another clip's first 10–30 s; new footage starts later (e.g. at 0:31, or "from 10 s", "from 20 s"). Make a 1 fps contact sheet of every clip plus `select='gt(scene,0.3)'` cut times, then cut each unique shot once with `scripts/gemini_cut.sh` (crops the sparkle logo, mutes).
+- Gemini still images (2720×1530): `crop=iw*0.9:ih*0.9:0:0` removes the logo; use them as `photo` scenes (Ken Burns) from `footage/stills/`. Point `ph()` at that folder.
+- AI footage is short (~90–120 s unique per episode). Assign each clip time range once (log `(scene start, clip in, clip out)` and check overlaps), and use `autofit()` from `plan_helpers.py`: a scene longer than its clip is slowed ≤1.8×, then continues on a photo — never a frozen last frame.
+
+**Retention fixes in the edit:**
+- **No empty dark card:** the first render of EP11 had ~12 cards showing only a tiny eyebrow for 2–4 s. `engine.html` now renders dark-card eyebrows at 46 px as a title; give every card a headline or the first row within 0.5 s (`min(word_time, start+.5)`), keep only the result number on the spoken word. Check stills at `start+1.6` of every dark card before the full render.
+- `like(t0)` pill (LIKE → LIKED + SHARE) beside `sub()`; generate `like.mp3` and a `thud.mp3` (sack on a scale) with ElevenLabs sound-generation once.
+- Music drop for the big reveal: `MUTE="a-b" python3 scripts/mix_v3.py …` (music at 4% in that window) plus ~1.2 s of inserted silence in voice.wav before the reveal (shift words.json/timeline.json).
+- Reference plan: `templates/plan_paddy_example.py` (running ledger HUD through the cost chapters, two-column own-vs-lease cards, auto-fit, early rows).
+
+**GitHub:** never commit a GitHub token, research for unpublished topics, or idea pitches. Push with the token only in the remote URL of a temp clone, then delete the clone.

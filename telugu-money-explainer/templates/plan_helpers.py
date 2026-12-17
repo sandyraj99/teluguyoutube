@@ -74,3 +74,21 @@ BOX = 'position:absolute;left:160px;top:240px;width:1340px'
 def chap_bounds(prev_last, first):
     return E(prev_last) + 0.2, S(first) - 0.1
 
+
+# --- EP11 additions ---
+# like(t0): top-centre LIKE -> LIKED + SHARE pill (needs audio/sfx/like.mp3, see sfx_extra in SKILL 16)
+# Auto-fit AI clips (paste after the scene list is final): a footage scene longer than the clip's remaining
+# frames is slowed up to 1.8x; anything left continues on a photo from POOL (never a frozen last frame).
+def autofit(SC, POOL, MOVES=("in", "r", "out", "l")):
+    extra = []; pi = 0
+    for sc in SC:
+        v = sc.get("video")
+        if not v: continue
+        d = sc["end"] - sc["start"]; avail = v["n"] / 30 - v["off"] - .05
+        if d <= avail: continue
+        r = min(1.8, d / avail); f2 = 30 / r; v["off"] = round(v["off"] * 30 / f2, 3); v["fps"] = round(f2, 3)
+        if avail * r < d - .05:
+            cut = round(sc["start"] + avail * r, 3)
+            extra.append(dict(start=cut, end=sc["end"], html=sc["html"], photo=ph(POOL[pi % len(POOL)]), video=None, move=MOVES[pi % 4], cls=sc["cls"], xf=0, full=sc["full"])); pi += 1
+            sc["end"] = cut
+    SC += extra; SC.sort(key=lambda s: s["start"])
